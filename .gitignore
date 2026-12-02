@@ -11,3 +11,9 @@ test-results/
 blob-report/
 reports/
 .claude/settings.local.json
+*.log
+logs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

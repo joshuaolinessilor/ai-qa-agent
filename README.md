@@ -6,7 +6,7 @@ A Claude Code skill that works as the QA engineer of a Playwright repo.
 
 I wrote down how I actually do QA, step by step, as small `.md` files in one
 folder (`references/`). That folder is the agent's library. Every time you
-call `/qa-agent`, it reads the files that match the task and follows them, so
+call `/qa`, it reads the files that match the task and follows them, so
 anyone on the team gets the work done the same way, much faster than by hand.
 
 The one part that stays human is judgement on the output. And it keeps
@@ -32,10 +32,12 @@ updated `.md`, so the next run already knows it.
 ## Agent names
 
 > Renamed on 24 Nov 2026 so each name says what it does: joshtack-agent → coding-partner, conan-agent → bug-investigator, x-agent → reviewer-agent, analyst-agent → failure-analyst. If you installed the old folders, delete them, copy the new ones, and update the hook paths in step 5.
+>
+> Renamed again on 1 Dec 2026: coding-partner → developer. The old name still triggers it. If you installed `.claude/skills/coding-partner/`, replace it with `.claude/skills/developer/`.
 
-## Companion skill: coding-partner
+## Companion skill: developer
 
-`.claude/skills/coding-partner/` is the general coding partner that `qa-agent` builds on. It
+`.claude/skills/developer/` is the general developer skill that `qa-agent` builds on. It
 holds the rules for every project, QA or not: OOP and config-driven code with
 no comments, no side effects while testing, short Taglish replies that end
 with the exact command to run, evidence-based debugging, and node-cron
@@ -84,18 +86,19 @@ it opens a project, so there is nothing to copy:
    cd ai-qa-agent
    claude
    ```
-   Type `/` and `/qa-agent` and `/coding-partner` show up in the suggestions.
+   Type `/` and `/qa` and `/developer` show up in the suggestions (the old
+   name `qa-agent` still triggers the qa skill).
    If they don't, start a new session or reload the VS Code window.
 2. To use them in another project, copy the four folders under
    `.claude/skills/` into that project's `.claude/skills/` and
    `.claude/agents/reviewer-agent.md` into its `.claude/agents/`, or into
    `~/.claude/skills/` and `~/.claude/agents/` for every project. A copy
    doesn't update itself: copy again after you pull changes.
-3. Open `.claude/skills/qa-agent/SKILL.md` and fill in **Project settings**
+3. Open `.claude/skills/qa/SKILL.md` and fill in **Project settings**
    (artifacts folder, Excel template, preview origin, schedule).
 4. For the Figma check, install its tools once:
    ```
-   cd .claude/skills/qa-agent/figma/scripts
+   cd .claude/skills/qa/figma/scripts
    npm install
    npx playwright install chromium
    pip install openpyxl pillow
@@ -121,7 +124,7 @@ it opens a project, so there is nothing to copy:
    ```
    Memory (`MEMORY.md`) is per user and is not in the repo; the cases are
    what carries the standing rules over.
-6. In Claude Code, type `/qa-agent` and describe the task in plain words.
+6. In Claude Code, type `/qa` and describe the task in plain words.
 
 ## Expected repo layout
 
@@ -141,8 +144,8 @@ If your repo looks different, edit the references. They are plain markdown.
 ## Make it yours
 
 - **Add a feature map** per site: copy
-  `.claude/skills/qa-agent/references/feature-maps/_template.md`.
-- **Add a new skill:** write `.claude/skills/qa-agent/references/<task>.md`
+  `.claude/skills/qa/references/feature-maps/_template.md`.
+- **Add a new skill:** write `.claude/skills/qa/references/<task>.md`
   with a `> Use when:` line at the top, then add one row to the table in
   `SKILL.md`, Step 1.
 - **A whole new agent:** add a folder `.claude/skills/<name>/SKILL.md`. Every

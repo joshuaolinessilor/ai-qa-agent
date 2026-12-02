@@ -21,6 +21,10 @@ rule didn't stop it.
 Not a case: a typo fixed in the same breath, or a one-off preference that
 only matters to this conversation.
 
+A mistake you notice while writing another case (or that the case itself
+shows, like a bad BOM in its own text) gets **its own case**. Never fold it
+into a clause of the first one, or it is never counted or promoted.
+
 ## Case format
 
 ```
@@ -29,6 +33,7 @@ case: <short-slug>
 date: YYYY-MM-DD
 area: <repo / site / suite / file / "communication">
 type: bug | mistake | correction | directive
+skill: <the skill whose work it was: developer | qa | bug-investigator | reviewer-agent | failure-analyst | ar-agent> (older cases say qa-agent: the same skill)
 ---
 
 Nangyari:  <what happened, one or two lines>
@@ -47,10 +52,10 @@ put it where that moment loads it:
 
 | Rule is about | Write it into |
 | --- | --- |
-| Understanding the ask, replies, handover | coding-partner `in-your-own-words.md` or `communication.md` |
-| Code style, structure | coding-partner `code-style.md` |
-| Changes, deletes, side effects, test runs | coding-partner `safety.md` |
-| A suite, site, locator, Figma or test case flow | the matching qa-agent reference |
+| Understanding the ask, replies, handover | developer `in-your-own-words.md` or `communication.md` |
+| Code style, structure | developer `code-style.md` |
+| Changes, deletes, side effects, test runs | developer `safety.md` |
+| A suite, site, locator, Figma or test case flow | the matching qa reference |
 | How to investigate | this skill's `investigate.md` |
 | Only this one area, nowhere general | stays in the case, `not promoted` |
 
