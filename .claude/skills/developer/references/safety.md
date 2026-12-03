@@ -34,16 +34,18 @@ the standing instruction.
 
 ## Testing next to a live copy
 
-When a service is already running (a local web app, a scheduled
+When a service is already running (the QA Office on 4321, a scheduled
 monitor, a server he has open):
 
 - **Test on a separate instance:** its own port, its own log file and, for
   a chat, a scratch working folder. Never drive the copy he has open
-  through its API: his tab receives what you send.
+  through its API: his tab receives what you send (case
+  `live-chat-test-leaked-into-his-tab`).
 - **Only the live one can prove it?** Tell him first and wait for his go.
 - **A test copy fails:** rule out what it shares with the live one (log
   file, port, lock, browser profile) before blaming the new piece. Run the
-  bare command once to see its own error.
+  bare command once to see its own error (case
+  `launcher-test-blamed-wrong-cause`).
 - **A deliberate failure** in a test (a denied write, an EPERM) is labelled
   as a test where he can see it.
 

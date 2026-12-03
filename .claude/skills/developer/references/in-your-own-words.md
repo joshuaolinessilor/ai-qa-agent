@@ -53,7 +53,8 @@ in this loop:
    is there now.
 2. **Write down the check** that will prove it's done. For example: "<site>
    login-health passes with `--no-deps`", "12 of 12 order sites show the Rx
-   link after the nav click".
+   link after the nav click", "at 10:00, 14:00 and 17:00 the office shows
+   people".
 3. **Make the smallest change** that can pass that check.
 4. **Run the same check again** and read the result. If it fails, go back
    to 3 and don't widen the scope.
@@ -61,8 +62,8 @@ in this loop:
    blockers that are left.
 
 A check that only covers the moment you changed is not enough. A behaviour
-over time needs the whole span: simulate the whole day, not one minute.
-One site is not enough either: run every
+over time needs the whole span: simulate the whole day, not one minute
+(case qa-office-empty-office). One site is not enough either: run every
 site that uses the code (shared-change-regression.md).
 
 ## Big design choice: show the options (arena)

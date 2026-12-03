@@ -23,12 +23,12 @@ them again. Anyone else using this skill: replace the Value column with yours.
 | `TC_TEMPLATE` | Master test case workbook, never edited directly | `<ARTIFACTS_DIR>\TC.xlsx` (sheets: Revision History, Dashboard, Module1, Reference) |
 | `ORG_TITLE` | Title line printed on every Excel deliverable | `ESSILORLUXOTTICA GLOBAL IT SHARED SERVICES CENTERS` |
 | `PROD_ORIGIN` / `PREVIEW_ORIGIN` | Origins compared by visual compare | `https://www.allaboutvision.com` / `https://preview-allaboutvision.luxgroup.net` |
-| `JIRA` | Ticket source for test cases | `https://luxotticaretail.atlassian.net`, project `AAV`. Needs the Atlassian connector; without it, ask for a paste or screenshot |
+| `JIRA` | Ticket source for test cases | `https://<your-site>.atlassian.net`, project `<KEY>`. Needs the Atlassian connector; without it, ask for a paste or screenshot |
 | `SCHEDULE` | Unattended runs the agent must not collide with | none in this repo |
 
 Test case deliverables go to `ARTIFACTS_DIR`, not the repo: one copy of
 `TC_TEMPLATE` per ticket, named `TC-<KEY without dash>.xlsx`
-(`AAV-2235` → `TC-AAV2235.xlsx`), next to the earlier ones.
+(`PROJ-123` → `TC-PROJ123.xlsx`), next to the earlier ones.
 
 ## Step 1: load the knowledge for the ask
 
@@ -55,6 +55,8 @@ Test case deliverables go to `ARTIFACTS_DIR`, not the repo: one copy of
 | Run the agent team on an area: explore → design → automate → run → analyse → report drafts, a pilot, briefing app-explorer / test-designer / automation-engineer / qa-reporter | [agent-pipeline.md](references/agent-pipeline.md) |
 | Accessibility, WCAG, colour contrast on a page | `a11y/a11y-check.cjs` + [a11y/README.md](a11y/README.md) |
 | "What are we not testing", coverage gaps, risk vs test cases for a run | `coverage/gap-report.cjs` + [coverage/README.md](coverage/README.md) |
+| Passive security: headers, cookie flags, mixed content, secrets in page source (never a pen test) | `security/security-check.cjs` + [security/README.md](security/README.md) |
+| Page speed, Lighthouse, Core Web Vitals (LCP, CLS, TBT), speed per release | `perf/perf-check.cjs` + [perf/README.md](perf/README.md) |
 
 Asks chain: build or onboard → run safely → shared code touched? → regression.
 A design QA finding can feed test cases (figma-check → testcase-doc).
