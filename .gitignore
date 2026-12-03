@@ -17,3 +17,6 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+qa-office/demo-data/
+qa-office/logs/
+qa-office/public/vendor/
