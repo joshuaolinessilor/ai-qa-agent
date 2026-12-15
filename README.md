@@ -74,6 +74,23 @@ file:line findings, and every review goes into `ledger.md`, with columns for
 what a person confirmed and what reviewer-agent missed. The missed count is the
 main signal for how far the review can be trusted.
 
+## Slash commands: one per pipeline stage
+
+`.claude/commands/` holds a shortcut for each stage of the agent pipeline
+(`references/agent-pipeline.md`). Each one hands the work to the matching
+subagent in `.claude/agents/` instead of doing it in the main chat, then
+reports back in a fixed shape. Stage 4, the run itself, has no command: ask
+`/qa` to run the suite so `run-safely.md` applies.
+
+| Command | Stage | Agent | Give it |
+|---|---|---|---|
+| `/explore` | 1 | app-explorer | An area or page, and the locale |
+| `/design` | 2 | test-designer | An area, feature map or ticket |
+| `/automate` | 3 | automation-engineer | Test case IDs or a module |
+| `/analyze` | 5 | failure-analyst | A run folder (default: the most recent run) |
+| `/report` | 6 | qa-reporter | A run or its results; drafts only, nothing is posted |
+| `/crosscheck` | any | reviewer-agent | Files or a diff (default: the latest work in the chat) |
+
 ## Companion app: QA Office
 
 `qa-office/` is a pixel office in the browser that shows scheduled test runs
@@ -112,7 +129,9 @@ it opens a project, so there is nothing to copy:
 2. To use them in another project, copy the four folders under
    `.claude/skills/` into that project's `.claude/skills/` and
    `.claude/agents/reviewer-agent.md` into its `.claude/agents/`, or into
-   `~/.claude/skills/` and `~/.claude/agents/` for every project. A copy
+   `~/.claude/skills/` and `~/.claude/agents/` for every project. For the
+   stage commands, copy `.claude/commands/` and the other agents in
+   `.claude/agents/` the same way. A copy
    doesn't update itself: copy again after you pull changes.
 3. Open `.claude/skills/qa/SKILL.md` and fill in **Project settings**
    (artifacts folder, Excel template, preview origin, schedule).
