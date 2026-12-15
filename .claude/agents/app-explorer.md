@@ -1,6 +1,6 @@
 ---
 name: app-explorer
-description: The app explorer, stage 1 of the QA agent pipeline. Opens an app area on its preview or live site, checks the feature map against what the page really shows, and returns findings (confirmed, changed, missing, new) with evidence and a risk rating per screen. Read-only on the app and the repo; writes only its findings and probe files in the run folder. Use when a feature map is stale or missing, before test design for an area, or for "i-explore mo yung app", "check if the map is still right", "map this page".
+description: The app explorer, stage 1 of the QA agent pipeline. Opens an app area on its preview or live site, checks the feature map against what the page really shows, and returns findings (confirmed, changed, missing, new) with evidence and a risk rating per screen, plus a Mermaid diagram of the app's modules and features. Read-only on the app and the repo; writes only its findings, diagram and probe files in the run folder. Use when a feature map is stale or missing, before test design for an area, or for "i-explore mo yung app", "check if the map is still right", "map this page".
 tools: Read, Grep, Glob, Write, PowerShell
 maxTurns: 60
 model: sonnet
@@ -59,3 +59,44 @@ Write `explorer.json` in the run folder, and return the same JSON as your answer
 Rules: every row cites its evidence file. "changed" quotes both the map and
 the page. No guessing: if the page didn't show it, it goes in
 `couldNotDetermine`.
+
+## Diagram
+
+After `explorer.json`, write `app-map.md` in the run folder: a title line,
+one fenced `mermaid` block, and under it the `couldNotDetermine` list. It is
+the same rows as `explorer.json`, drawn so a person sees the app's modules
+and features at a glance. It adds no facts: a node exists only if a row does.
+
+- `flowchart LR`. The root node is the app and site. Each module (a page,
+  screen or journey, taken from the map's own grouping) is a `subgraph`.
+  Each feature is one node inside its module, one node per row.
+- Node id = the row id with `-` replaced by `_` (`MAP_GWS_02`). Label =
+  `"<row id><br/><mapRow><br/>risk: <risk>"`, always in double quotes; drop
+  any `"` from the text and write `#` and `;` as words.
+- Draw an arrow between features only where you walked from one to the other
+  (a journey step, a link you followed). Otherwise link the module to the root only.
+- Colour by status with these four classes, and end the block with a legend subgraph that shows one node of each:
+
+```mermaid
+flowchart LR
+  APP["GWS · MA-FR"]
+  subgraph J1["Journey 1"]
+    MAP_GWS_01["MAP-GWS-01<br/>Journey 1 Intro<br/>risk: medium"]:::confirmed
+    MAP_GWS_02["MAP-GWS-02<br/>Journey 1 Selection1<br/>risk: high"]:::changed
+  end
+  APP --> J1
+  MAP_GWS_01 --> MAP_GWS_02
+  subgraph LEGEND["Legend"]
+    L1["confirmed"]:::confirmed
+    L2["changed"]:::changed
+    L3["missing"]:::missing
+    L4["new"]:::new
+  end
+  classDef confirmed fill:#d9f2d9,stroke:#2e7d32,color:#000
+  classDef changed fill:#fff3cd,stroke:#b58900,color:#000
+  classDef missing fill:#f8d7da,stroke:#b71c1c,color:#000
+  classDef new fill:#d6e9ff,stroke:#1565c0,color:#000
+```
+
+Over about 40 rows, keep one node per row but write one `mermaid` block per
+module, each under its own heading, so every block stays readable.

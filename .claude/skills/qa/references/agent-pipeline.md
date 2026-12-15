@@ -13,7 +13,7 @@ the workbook to `<ARTIFACTS_DIR>\TC-<KEY>.xlsx`.
 
 | Stage | Who | Reads | Writes |
 | --- | --- | --- | --- |
-| 1 Explore | `app-explorer` subagent | feature map, the live or preview page | `explorer.json`, probe files and `explore-*.png` |
+| 1 Explore | `app-explorer` subagent | feature map, the live or preview page | `explorer.json`, `app-map.md` (Mermaid diagram of modules and features), probe files and `explore-*.png` |
 | 1b Update the map | the qa skill in the main session (the map's writer) | `explorer.json` | the feature map: `Last verified`, `Risk`, changed rows |
 | 2 Design | `test-designer` subagent | map, `explorer.json` or the ticket | `tc_rows.json` |
 | 3 Automate | `automation-engineer` subagent | `tc_rows.json`, map, suite | `coverage.json`, `run.cjs`, proposed patches |
